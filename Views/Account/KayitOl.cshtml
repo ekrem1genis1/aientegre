@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <h3 class="text-center mb-3">Yeni Personel Kaydı</h3>
+        
+        <div class="card p-4 shadow-sm">
+            <form asp-action="KayitOl" method="post">
+                <div class="mb-3">
+                    <label>Ad Soyad</label>
+                    <input type="text" name="AdSoyad" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>E-Posta</label>
+                    <input type="email" name="Email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Şifre</label>
+                    <input type="password" name="Sifre" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-success w-100">Kayıt Ol</button>
+            </form>
+            <div class="text-center mt-3">
+                <a asp-action="Login">Zaten hesabın var mı? Giriş Yap</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+@model IEnumerable<PersonelTakipSistemi.Models.AdminMesaiViewModel>
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">👔 Yönetici Kontrol Paneli</h2>
+    
+    <div class="card shadow-sm p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="m-0">Tüm Personel Mesai Geçmişi</h4>
+            <a asp-controller="Admin" asp-action="PdfIndir" class="btn btn-danger fw-bold shadow-sm">
+                📄 Raporu PDF Olarak İndir
+            </a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Personel Adı</th>
+                        <th>Giriş Saati</th>
+                        <th>Çıkış Saati</th>
+                        <th>Çalışma Süresi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.AdSoyad</td>
+                            <td>@item.GirisZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                            
+                            <td>@(item.CikisZamani.HasValue ? item.CikisZamani.Value.ToString("dd.MM.yyyy HH:mm") : "⏳ Devam Ediyor...")</td>
+                            
+                            <td>
+                                @if (item.CikisZamani.HasValue)
+                                {
+                                    // Giriş ile çıkış arasındaki süreyi hesaplıyoruz
+                                    var sure = item.CikisZamani.Value - item.GirisZamani;
+                                    <span class="badge bg-success" style="font-size: 14px;">
+                                        @sure.Hours Saat @sure.Minutes Dakika
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark" style="font-size: 14px;">Çalışıyor</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <h3 class="text-center mb-3">Sisteme Giriş</h3>
+        
+        @if (ViewBag.Hata != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Hata</div>
+        }
+        @if (TempData["Mesaj"] != null)
+        {
+            <div class="alert alert-success">@TempData["Mesaj"]</div>
+        }
+
+        <div class="card p-4 shadow-sm">
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label>E-Posta</label>
+                    <input type="email" name="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Şifre</label>
+                    <input type="password" name="sifre" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+            </form>
+            <div class="text-center mt-3">
+                <a asp-action="KayitOl">Hesabın yok mu? Kayıt Ol</a>
+            </div>
+        </div>
+    </div>
+</div>

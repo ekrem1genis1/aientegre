@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "AI Copilot";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">🤖 Şirket İçi Yapay Zeka Copilot</h2>
+    
+    <div class="card shadow-sm mx-auto" style="max-width: 800px;">
+        <div class="card-body" id="chatKutusu" style="height: 400px; overflow-y: auto; background-color: #f8f9fa;">
+            <div class="mb-3">
+                <span class="badge bg-primary fs-6 p-2">🤖 Copilot</span>
+                <div class="p-2 mt-1 bg-white border rounded shadow-sm d-inline-block">
+                    Merhaba Patron! Ben şirket asistanınım. Sistemin tasarımı tamamlandı. Bana bir şeyler yazarak test edebilirsin.
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer bg-white">
+            <div class="input-group">
+                <input type="text" id="kullaniciMesaji" class="form-control form-control-lg" placeholder="Copilot'a bir şey sor..." onkeypress="EnterBas(event)" />
+                <button class="btn btn-dark btn-lg" onclick="MesajGonder()">Gönder 🚀</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function EnterBas(e) {
+        if (e.key === 'Enter') {
+            MesajGonder();
+        }
+    }
+
+    async function MesajGonder() {
+        const mesajInput = document.getElementById('kullaniciMesaji');
+        const mesaj = mesajInput.value.trim();
+        if (mesaj === "") return;
+
+        const chatKutusu = document.getElementById('chatKutusu');
+
+        // 1. Kullanıcının mesajını ekrana ekle
+        chatKutusu.innerHTML += `
+            <div class="mb-3 text-end">
+                <span class="badge bg-secondary fs-6 p-2">Sen 👤</span>
+                <div class="p-2 mt-1 bg-success text-white border rounded shadow-sm d-inline-block text-start">
+                    ${mesaj}
+                </div>
+            </div>
+        `;
+        mesajInput.value = ""; // Kutuyu temizle
+        chatKutusu.scrollTop = chatKutusu.scrollHeight; // En alta kaydır
+
+        // 2. Mesajı arka plana (C# Controller'a) gönder
+        try {
+            const response = await fetch('/Copilot/SoruSor', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ Mesaj: mesaj })
+            });
+
+            const data = await response.json();
+
+            // 3. Yapay zekadan gelen cevabı ekrana ekle
+            chatKutusu.innerHTML += `
+                <div class="mb-3">
+                    <span class="badge bg-primary fs-6 p-2">🤖 Copilot</span>
+                    <div class="p-2 mt-1 bg-white border rounded shadow-sm d-inline-block">
+                        ${data.cevap}
+                    </div>
+                </div>
+            `;
+            chatKutusu.scrollTop = chatKutusu.scrollHeight;
+            
+        } catch (error) {
+            console.error("Hata:", error);
+        }
+    }
+</script>
